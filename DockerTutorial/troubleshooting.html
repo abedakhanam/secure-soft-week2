@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troubleshooting</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        
+        h4 {
+            color: #7f8c8d;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+        
+        code {
+            background-color: #f8f9fa;
+            color: #e74c3c;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        pre code {
+            background-color: transparent;
+            color: #ecf0f1;
+            padding: 0;
+        }
+        
+        blockquote {
+            border-left: 4px solid #f39c12;
+            margin: 20px 0;
+            padding: 10px 20px;
+            background-color: #fdf6e3;
+            font-style: italic;
+        }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        a {
+            color: #3498db;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.3s ease;
+        }
+        
+        a:hover {
+            border-bottom: 1px solid #3498db;
+        }
+        
+        .toc {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .toc h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .emoji {
+            font-size: 1.2em;
+        }
+        
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .info {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            pre {
+                padding: 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="docker-troubleshooting-guide">Docker Troubleshooting Guide</h1>
+<h2 id="common-issues-and-solutions">Common Issues and Solutions</h2>
+<h3 id="windows-issues">🪟 Windows Issues</h3>
+<h4 id="issue-docker-desktop-wont-start">Issue: Docker Desktop won't start</h4>
+<p><strong>Symptoms:</strong>
+- Docker Desktop shows "Docker Desktop starting..." indefinitely
+- Error: "Docker Desktop requires a newer WSL kernel version"</p>
+<p><strong>Solutions:</strong>
+1. <strong>Update WSL 2:</strong>
+   <code>powershell
+   wsl --update
+   wsl --shutdown</code></p>
+<ol>
+<li><strong>Reset Docker Desktop:</strong></li>
+<li>Right-click Docker Desktop tray icon</li>
+<li>Select "Quit Docker Desktop"</li>
+<li>
+<p>Restart Docker Desktop</p>
+</li>
+<li>
+<p><strong>Reinstall WSL 2:</strong>
+   <code>powershell
+   # Run as Administrator
+   wsl --unregister Ubuntu
+   wsl --install -d Ubuntu</code></p>
+</li>
+</ol>
+<h4 id="issue-hyper-v-conflicts">Issue: Hyper-V conflicts</h4>
+<p><strong>Symptoms:</strong>
+- "Hardware assisted virtualization and data execution protection must be enabled"
+- Docker Desktop fails to start with Hyper-V errors</p>
+<p><strong>Solutions:</strong>
+1. <strong>Enable Hyper-V:</strong>
+   <code>powershell
+   # Run as Administrator
+   Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All</code></p>
+<ol>
+<li><strong>Enable in BIOS:</strong></li>
+<li>Restart computer</li>
+<li>Enter BIOS/UEFI settings</li>
+<li>Enable "Virtualization Technology" or "Intel VT-x/AMD-V"</li>
+</ol>
+<h4 id="issue-port-binding-conflicts">Issue: Port binding conflicts</h4>
+<p><strong>Symptoms:</strong>
+- "Port already in use" errors
+- Cannot bind to port 80, 443, etc.</p>
+<p><strong>Solutions:</strong>
+1. <strong>Check port usage:</strong>
+   <code>powershell
+   netstat -ano | findstr :80</code></p>
+<ol>
+<li><strong>Stop conflicting services:</strong>
+   <code>powershell
+   # Stop IIS if running
+   net stop w3svc
+   # Or use different ports
+   docker run -p 8080:80 nginx</code></li>
+</ol>
+<hr />
+<h3 id="linux-issues">🐧 Linux Issues</h3>
+<h4 id="issue-permission-denied">Issue: Permission denied</h4>
+<p><strong>Symptoms:</strong>
+- "Got permission denied while trying to connect to the Docker daemon socket"
+- Need to use <code>sudo</code> for every Docker command</p>
+<p><strong>Solutions:</strong>
+1. <strong>Add user to docker group:</strong>
+   <code>bash
+   sudo usermod -aG docker $USER
+   newgrp docker</code></p>
+<ol>
+<li><strong>If still not working:</strong>
+   ```bash
+   # Check group membership
+   groups $USER</li>
+</ol>
+<p># Restart docker service
+   sudo systemctl restart docker</p>
+<p># Log out and back in
+   ```</p>
+<h4 id="issue-docker-daemon-not-running">Issue: Docker daemon not running</h4>
+<p><strong>Symptoms:</strong>
+- "Cannot connect to the Docker daemon"
+- "Is the docker daemon running?"</p>
+<p><strong>Solutions:</strong>
+1. <strong>Start Docker service:</strong>
+   <code>bash
+   sudo systemctl start docker
+   sudo systemctl enable docker</code></p>
+<ol>
+<li><strong>Check service status:</strong>
+   <code>bash
+   sudo systemctl status docker
+   sudo journalctl -u docker.service</code></li>
+</ol>
+<h4 id="issue-storage-driver-issues">Issue: Storage driver issues</h4>
+<p><strong>Symptoms:</strong>
+- "storage driver not supported"
+- Overlay2 not available</p>
+<p><strong>Solutions:</strong>
+1. <strong>Check available storage drivers:</strong>
+   <code>bash
+   docker info | grep "Storage Driver"</code></p>
+<ol>
+<li><strong>Configure storage driver:</strong>
+   <code>bash
+   # Edit daemon.json
+   sudo nano /etc/docker/daemon.json</code>
+   <code>json
+   {
+     "storage-driver": "overlay2"
+   }</code></li>
+</ol>
+<h4 id="issue-dns-resolution-problems">Issue: DNS resolution problems</h4>
+<p><strong>Symptoms:</strong>
+- Cannot pull images
+- "dial tcp: lookup registry-1.docker.io: no such host"</p>
+<p><strong>Solutions:</strong>
+1. <strong>Configure DNS:</strong>
+   <code>bash
+   # Edit daemon.json
+   sudo nano /etc/docker/daemon.json</code>
+   <code>json
+   {
+     "dns": ["8.8.8.8", "1.1.1.1"]
+   }</code></p>
+<ol>
+<li><strong>Restart Docker:</strong>
+   <code>bash
+   sudo systemctl restart docker</code></li>
+</ol>
+<hr />
+<h3 id="macos-issues">🍎 macOS Issues</h3>
+<h4 id="issue-performance-problems">Issue: Performance problems</h4>
+<p><strong>Symptoms:</strong>
+- Slow container startup
+- High CPU usage
+- Poor I/O performance</p>
+<p><strong>Solutions:</strong>
+1. <strong>Increase resource allocation:</strong>
+   - Open Docker Desktop preferences
+   - Go to Resources &gt; Advanced
+   - Increase CPUs and Memory</p>
+<ol>
+<li><strong>Use volumes instead of bind mounts:</strong>
+   ```bash
+   # Instead of bind mount
+   docker run -v $(pwd):/app myapp</li>
+</ol>
+<p># Use named volume
+   docker volume create mydata
+   docker run -v mydata:/app myapp
+   ```</p>
+<h4 id="issue-file-sharing-problems">Issue: File sharing problems</h4>
+<p><strong>Symptoms:</strong>
+- "No such file or directory" in containers
+- Changes to host files not reflected in container</p>
+<p><strong>Solutions:</strong>
+1. <strong>Enable file sharing:</strong>
+   - Open Docker Desktop preferences
+   - Go to Resources &gt; File Sharing
+   - Add your project directory</p>
+<ol>
+<li><strong>Reset file sharing:</strong></li>
+<li>Remove all shared directories</li>
+<li>Re-add them</li>
+<li>Restart Docker Desktop</li>
+</ol>
+<h4 id="issue-port-conflicts-with-other-services">Issue: Port conflicts with other services</h4>
+<p><strong>Symptoms:</strong>
+- "Port already in use"
+- Cannot bind to common ports</p>
+<p><strong>Solutions:</strong>
+1. <strong>Check port usage:</strong>
+   <code>bash
+   lsof -i :80
+   netstat -an | grep LISTEN</code></p>
+<ol>
+<li><strong>Stop conflicting services:</strong>
+   ```bash
+   # Stop Apache
+   sudo brew services stop httpd</li>
+</ol>
+<p># Or use different ports
+   docker run -p 8080:80 nginx
+   ```</p>
+<hr />
+<h3 id="general-issues">🔧 General Issues</h3>
+<h4 id="issue-image-pull-failures">Issue: Image pull failures</h4>
+<p><strong>Symptoms:</strong>
+- "pull access denied"
+- "TLS handshake timeout"
+- Network timeouts</p>
+<p><strong>Solutions:</strong>
+1. <strong>Check network connectivity:</strong>
+   <code>bash
+   ping registry-1.docker.io
+   curl -I https://registry-1.docker.io/v2/</code></p>
+<ol>
+<li>
+<p><strong>Use different registry:</strong>
+   <code>bash
+   # Use Docker Hub mirror
+   docker pull registry.cn-hangzhou.aliyuncs.com/library/ubuntu:latest</code></p>
+</li>
+<li>
+<p><strong>Configure proxy (if behind corporate firewall):</strong>
+   <code>json
+   {
+     "proxies": {
+       "default": {
+         "httpProxy": "http://proxy.company.com:8080",
+         "httpsProxy": "http://proxy.company.com:8080"
+       }
+     }
+   }</code></p>
+</li>
+</ol>
+<h4 id="issue-container-wont-start">Issue: Container won't start</h4>
+<p><strong>Symptoms:</strong>
+- Container exits immediately
+- "No such file or directory"
+- Application-specific errors</p>
+<p><strong>Solutions:</strong>
+1. <strong>Check container logs:</strong>
+   <code>bash
+   docker logs &lt;container_name&gt;
+   docker logs --follow &lt;container_name&gt;</code></p>
+<ol>
+<li>
+<p><strong>Run container interactively:</strong>
+   <code>bash
+   docker run -it &lt;image&gt; /bin/bash
+   docker run -it &lt;image&gt; /bin/sh</code></p>
+</li>
+<li>
+<p><strong>Check image architecture:</strong>
+   <code>bash
+   docker image inspect &lt;image&gt; | grep Architecture</code></p>
+</li>
+</ol>
+<h4 id="issue-disk-space-problems">Issue: Disk space problems</h4>
+<p><strong>Symptoms:</strong>
+- "No space left on device"
+- Docker build failures
+- Cannot start containers</p>
+<p><strong>Solutions:</strong>
+1. <strong>Clean up Docker resources:</strong>
+   ```bash
+   # Remove unused containers, networks, images
+   docker system prune -a</p>
+<p># Remove unused volumes
+   docker volume prune</p>
+<p># Remove specific items
+   docker container prune
+   docker image prune -a
+   docker network prune
+   ```</p>
+<ol>
+<li>
+<p><strong>Check disk usage:</strong>
+   <code>bash
+   docker system df
+   du -sh /var/lib/docker</code></p>
+</li>
+<li>
+<p><strong>Move Docker root directory:</strong>
+   <code>json
+   {
+     "data-root": "/new/path/to/docker"
+   }</code></p>
+</li>
+</ol>
+<h4 id="issue-build-failures">Issue: Build failures</h4>
+<p><strong>Symptoms:</strong>
+- "COPY failed" or "ADD failed"
+- "RUN command failed"
+- Context too large</p>
+<p><strong>Solutions:</strong>
+1. <strong>Check Dockerfile syntax:</strong>
+   <code>bash
+   docker build --no-cache -t test .</code></p>
+<ol>
+<li>
+<p><strong>Use .dockerignore:</strong>
+   <code>node_modules
+   .git
+   *.log
+   .DS_Store</code></p>
+</li>
+<li>
+<p><strong>Build with specific context:</strong>
+   <code>bash
+   docker build -f path/to/Dockerfile .</code></p>
+</li>
+</ol>
+<hr />
+<h2 id="diagnostic-commands">Diagnostic Commands</h2>
+<h3 id="system-information">System Information</h3>
+<pre class="codehilite"><code class="language-bash"># Docker version and info
+docker version
+docker info
+
+# System resource usage
+docker system df
+docker system events
+
+# Container resource usage
+docker stats
+</code></pre>
+
+<h3 id="log-analysis">Log Analysis</h3>
+<pre class="codehilite"><code class="language-bash"># Container logs
+docker logs &lt;container&gt;
+docker logs --follow --tail 100 &lt;container&gt;
+
+# Docker daemon logs (Linux)
+journalctl -u docker.service
+sudo cat /var/log/docker.log
+
+# Docker Desktop logs (Windows/Mac)
+# Check Docker Desktop &gt; Troubleshoot &gt; Show logs
+</code></pre>
+
+<h3 id="network-debugging">Network Debugging</h3>
+<pre class="codehilite"><code class="language-bash"># List networks
+docker network ls
+
+# Inspect network
+docker network inspect bridge
+
+# Test connectivity
+docker run --rm nicolaka/netshoot ping google.com
+</code></pre>
+
+<h3 id="performance-analysis">Performance Analysis</h3>
+<pre class="codehilite"><code class="language-bash"># Resource usage
+docker stats --all
+
+# Process information
+docker exec &lt;container&gt; ps aux
+docker exec &lt;container&gt; top
+
+# Disk usage
+docker exec &lt;container&gt; df -h
+</code></pre>
+
+<hr />
+<h2 id="getting-help">Getting Help</h2>
+<h3 id="official-resources">Official Resources</h3>
+<ul>
+<li><a href="https://docs.docker.com/">Docker Documentation</a></li>
+<li><a href="https://forums.docker.com/">Docker Community Forums</a></li>
+<li><a href="https://github.com/docker/docker/issues">Docker GitHub Issues</a></li>
+</ul>
+<h3 id="community-resources">Community Resources</h3>
+<ul>
+<li><a href="https://stackoverflow.com/questions/tagged/docker">Stack Overflow - Docker</a></li>
+<li><a href="https://reddit.com/r/docker">Reddit - r/docker</a></li>
+<li><a href="https://dockercommunity.slack.com/">Docker Slack Community</a></li>
+</ul>
+<h3 id="professional-support">Professional Support</h3>
+<ul>
+<li><a href="https://www.docker.com/support/">Docker Support Plans</a></li>
+<li>Docker Enterprise Support</li>
+</ul>
+<hr />
+<h2 id="prevention-tips">Prevention Tips</h2>
+<ol>
+<li><strong>Keep Docker Updated</strong>
+   ```bash
+   # Linux
+   sudo apt update &amp;&amp; sudo apt upgrade docker-ce</li>
+</ol>
+<p># Windows/Mac: Update through Docker Desktop
+   ```</p>
+<ol>
+<li>
+<p><strong>Regular Cleanup</strong>
+   <code>bash
+   # Weekly cleanup
+   docker system prune -f</code></p>
+</li>
+<li>
+<p><strong>Monitor Resources</strong>
+   <code>bash
+   # Set up monitoring
+   docker stats
+   watch -n 1 'docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"'</code></p>
+</li>
+<li>
+<p><strong>Use Health Checks</strong>
+   <code>dockerfile
+   HEALTHCHECK --interval=30s --timeout=3s \
+     CMD curl -f http://localhost/ || exit 1</code></p>
+</li>
+<li>
+<p><strong>Implement Logging Strategy</strong>
+   <code>json
+   {
+     "log-driver": "json-file",
+     "log-opts": {
+       "max-size": "10m",
+       "max-file": "3"
+     }
+   }</code></p>
+</li>
+</ol>
+        <div class="footer">
+            <p>Generated from Markdown • Docker Installation Guide • RMIT Secure Software Systems</p>
+        </div>
+    </div>
+</body>
+</html>

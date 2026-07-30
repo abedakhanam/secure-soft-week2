@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation Scripts</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        
+        h4 {
+            color: #7f8c8d;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+        
+        code {
+            background-color: #f8f9fa;
+            color: #e74c3c;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        pre code {
+            background-color: transparent;
+            color: #ecf0f1;
+            padding: 0;
+        }
+        
+        blockquote {
+            border-left: 4px solid #f39c12;
+            margin: 20px 0;
+            padding: 10px 20px;
+            background-color: #fdf6e3;
+            font-style: italic;
+        }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        a {
+            color: #3498db;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.3s ease;
+        }
+        
+        a:hover {
+            border-bottom: 1px solid #3498db;
+        }
+        
+        .toc {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .toc h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .emoji {
+            font-size: 1.2em;
+        }
+        
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .info {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            pre {
+                padding: 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="docker-installation-scripts">Docker Installation Scripts</h1>
+<p>This directory contains automated installation scripts for different operating systems.</p>
+<p>⚠️ <strong>Important</strong>: Always review scripts before running them, especially those that require administrator/root privileges.</p>
+<h2 id="windows">Windows</h2>
+<h3 id="prerequisites-script-powershell-run-as-administrator">Prerequisites Script (PowerShell - Run as Administrator)</h3>
+<pre class="codehilite"><code class="language-powershell"># windows-prerequisites.ps1
+# Enable WSL 2 and required Windows features
+
+Write-Host &quot;Enabling WSL 2 and required Windows features...&quot; -ForegroundColor Green
+
+# Enable WSL 2
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+
+# Enable Virtual Machine Platform
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+
+Write-Host &quot;Features enabled. Please restart your computer and then run:&quot; -ForegroundColor Yellow
+Write-Host &quot;wsl --set-default-version 2&quot; -ForegroundColor Cyan
+Write-Host &quot;Then download Docker Desktop from: https://www.docker.com/products/docker-desktop/&quot; -ForegroundColor Cyan
+</code></pre>
+
+<h2 id="linux">Linux</h2>
+<h3 id="ubuntudebian-installation-script">Ubuntu/Debian Installation Script</h3>
+<pre class="codehilite"><code class="language-bash">#!/bin/bash
+# ubuntu-install.sh
+# Docker installation script for Ubuntu/Debian
+
+set -e
+
+echo &quot;🐳 Installing Docker on Ubuntu/Debian...&quot;
+
+# Update package index
+echo &quot;📦 Updating package index...&quot;
+sudo apt-get update
+
+# Install prerequisites
+echo &quot;📦 Installing prerequisites...&quot;
+sudo apt-get install -y \
+    ca-certificates \
+    curl \
+    gnupg \
+    lsb-release
+
+# Add Docker's official GPG key
+echo &quot;🔑 Adding Docker GPG key...&quot;
+sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+
+# Set up repository
+echo &quot;📋 Setting up Docker repository...&quot;
+echo \
+  &quot;deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable&quot; | sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null
+
+# Install Docker Engine
+echo &quot;🐳 Installing Docker Engine...&quot;
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+
+# Start and enable Docker
+echo &quot;🚀 Starting Docker service...&quot;
+sudo systemctl start docker
+sudo systemctl enable docker
+
+# Add current user to docker group
+echo &quot;👥 Adding user to docker group...&quot;
+sudo groupadd docker 2&gt;/dev/null || true
+sudo usermod -aG docker $USER
+
+echo &quot;✅ Docker installation completed!&quot;
+echo &quot;📝 Please log out and log back in, or run 'newgrp docker' to use Docker without sudo&quot;
+echo &quot;🧪 Test your installation with: docker run hello-world&quot;
+</code></pre>
+
+<h3 id="centosrhel-installation-script">CentOS/RHEL Installation Script</h3>
+<pre class="codehilite"><code class="language-bash">#!/bin/bash
+# centos-install.sh
+# Docker installation script for CentOS/RHEL
+
+set -e
+
+echo &quot;🐳 Installing Docker on CentOS/RHEL...&quot;
+
+# Install required packages
+echo &quot;📦 Installing prerequisites...&quot;
+sudo yum install -y yum-utils
+
+# Add Docker repository
+echo &quot;📋 Adding Docker repository...&quot;
+sudo yum-config-manager \
+    --add-repo \
+    https://download.docker.com/linux/centos/docker-ce.repo
+
+# Install Docker Engine
+echo &quot;🐳 Installing Docker Engine...&quot;
+sudo yum install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+
+# Start and enable Docker
+echo &quot;🚀 Starting Docker service...&quot;
+sudo systemctl start docker
+sudo systemctl enable docker
+
+# Add current user to docker group
+echo &quot;👥 Adding user to docker group...&quot;
+sudo groupadd docker 2&gt;/dev/null || true
+sudo usermod -aG docker $USER
+
+echo &quot;✅ Docker installation completed!&quot;
+echo &quot;📝 Please log out and log back in, or run 'newgrp docker' to use Docker without sudo&quot;
+echo &quot;🧪 Test your installation with: docker run hello-world&quot;
+</code></pre>
+
+<h2 id="macos">macOS</h2>
+<h3 id="homebrew-installation-script">Homebrew Installation Script</h3>
+<pre class="codehilite"><code class="language-bash">#!/bin/bash
+# macos-install.sh
+# Docker installation script for macOS using Homebrew
+
+set -e
+
+echo &quot;🐳 Installing Docker on macOS...&quot;
+
+# Check if Homebrew is installed
+if ! command -v brew &amp;&gt; /dev/null; then
+    echo &quot;🍺 Installing Homebrew...&quot;
+    /bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;
+else
+    echo &quot;🍺 Homebrew already installed&quot;
+fi
+
+# Install Docker Desktop
+echo &quot;🐳 Installing Docker Desktop...&quot;
+brew install --cask docker
+
+echo &quot;✅ Docker Desktop installation completed!&quot;
+echo &quot;🚀 Please launch Docker Desktop from Applications folder&quot;
+echo &quot;🧪 After Docker starts, test your installation with: docker run hello-world&quot;
+</code></pre>
+
+<h2 id="usage-instructions">Usage Instructions</h2>
+<h3 id="windows_1">Windows</h3>
+<ol>
+<li>Open PowerShell as Administrator</li>
+<li>Run the prerequisites script</li>
+<li>Restart your computer</li>
+<li>Download and install Docker Desktop manually</li>
+</ol>
+<h3 id="linux-ubuntudebian">Linux (Ubuntu/Debian)</h3>
+<pre class="codehilite"><code class="language-bash"># Make script executable
+chmod +x ubuntu-install.sh
+
+# Run the script
+./ubuntu-install.sh
+
+# Log out and back in, then test
+docker run hello-world
+</code></pre>
+
+<h3 id="linux-centosrhel">Linux (CentOS/RHEL)</h3>
+<pre class="codehilite"><code class="language-bash"># Make script executable
+chmod +x centos-install.sh
+
+# Run the script
+./centos-install.sh
+
+# Log out and back in, then test
+docker run hello-world
+</code></pre>
+
+<h3 id="macos_1">macOS</h3>
+<pre class="codehilite"><code class="language-bash"># Make script executable
+chmod +x macos-install.sh
+
+# Run the script
+./macos-install.sh
+
+# Launch Docker Desktop and test
+docker run hello-world
+</code></pre>
+
+<h2 id="verification-script-all-platforms">Verification Script (All Platforms)</h2>
+<pre class="codehilite"><code class="language-bash">#!/bin/bash
+# verify-docker.sh
+# Verify Docker installation across all platforms
+
+echo &quot;🔍 Verifying Docker installation...&quot;
+
+# Check if Docker is installed
+if ! command -v docker &amp;&gt; /dev/null; then
+    echo &quot;❌ Docker is not installed or not in PATH&quot;
+    exit 1
+fi
+
+# Check Docker version
+echo &quot;📋 Docker version:&quot;
+docker --version
+
+# Check if Docker daemon is running
+if ! docker info &amp;&gt; /dev/null; then
+    echo &quot;❌ Docker daemon is not running&quot;
+    echo &quot;💡 Try starting Docker Desktop or running: sudo systemctl start docker&quot;
+    exit 1
+fi
+
+# Run hello-world test
+echo &quot;🧪 Running hello-world test...&quot;
+if docker run --rm hello-world &amp;&gt; /dev/null; then
+    echo &quot;✅ Docker is working correctly!&quot;
+else
+    echo &quot;❌ Docker test failed&quot;
+    exit 1
+fi
+
+# Display system info
+echo &quot;ℹ️ Docker system information:&quot;
+docker info | head -20
+
+echo &quot;🎉 Docker verification completed successfully!&quot;
+</code></pre>
+        <div class="footer">
+            <p>Generated from Markdown • Docker Installation Guide • RMIT Secure Software Systems</p>
+        </div>
+    </div>
+</body>
+</html>

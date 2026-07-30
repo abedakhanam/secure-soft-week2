@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Readme</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        
+        h4 {
+            color: #7f8c8d;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+        
+        code {
+            background-color: #f8f9fa;
+            color: #e74c3c;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        pre code {
+            background-color: transparent;
+            color: #ecf0f1;
+            padding: 0;
+        }
+        
+        blockquote {
+            border-left: 4px solid #f39c12;
+            margin: 20px 0;
+            padding: 10px 20px;
+            background-color: #fdf6e3;
+            font-style: italic;
+        }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        a {
+            color: #3498db;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.3s ease;
+        }
+        
+        a:hover {
+            border-bottom: 1px solid #3498db;
+        }
+        
+        .toc {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .toc h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .emoji {
+            font-size: 1.2em;
+        }
+        
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .info {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            pre {
+                padding: 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="docker-installation-and-setup-guide">Docker Installation and Setup Guide</h1>
+<p>This comprehensive guide covers Docker installation and basic usage across Windows, Linux, and macOS platforms.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#what-is-docker">What is Docker?</a></li>
+<li><a href="#system-requirements">System Requirements</a></li>
+<li><a href="#installation-guides">Installation Guides</a></li>
+<li><a href="#windows-installation">Windows Installation</a></li>
+<li><a href="#linux-installation">Linux Installation</a></li>
+<li><a href="#macos-installation">macOS Installation</a></li>
+<li><a href="#post-installation-setup">Post-Installation Setup</a></li>
+<li><a href="#basic-docker-commands">Basic Docker Commands</a></li>
+<li><a href="#verification-and-testing">Verification and Testing</a></li>
+<li><a href="#common-issues-and-troubleshooting">Common Issues and Troubleshooting</a></li>
+<li><a href="#next-steps">Next Steps</a></li>
+</ol>
+<h2 id="what-is-docker">What is Docker?</h2>
+<p>Docker is a containerization platform that allows you to package applications and their dependencies into lightweight, portable containers. These containers can run consistently across different environments, making development, testing, and deployment more efficient.</p>
+<h3 id="key-benefits">Key Benefits:</h3>
+<ul>
+<li><strong>Consistency</strong>: Applications run the same way across different environments</li>
+<li><strong>Portability</strong>: Containers can run on any system that supports Docker</li>
+<li><strong>Efficiency</strong>: Containers share the host OS kernel, making them lightweight</li>
+<li><strong>Scalability</strong>: Easy to scale applications up or down</li>
+<li><strong>Isolation</strong>: Applications run in isolated environments</li>
+</ul>
+<h2 id="system-requirements">System Requirements</h2>
+<h3 id="windows">Windows</h3>
+<ul>
+<li>Windows 10 64-bit: Pro, Enterprise, or Education (Build 16299 or later)</li>
+<li>Windows 11 64-bit: Home or Pro version 21H2 or higher</li>
+<li>WSL 2 feature enabled</li>
+<li>Hyper-V and Containers Windows features enabled</li>
+<li>BIOS-level hardware virtualization support enabled</li>
+</ul>
+<h3 id="linux">Linux</h3>
+<ul>
+<li>64-bit kernel and CPU support for virtualization</li>
+<li>Kernel version 3.10 or higher</li>
+<li>Supported distributions: Ubuntu, Debian, CentOS, RHEL, SUSE, and others</li>
+<li>At least 4GB RAM recommended</li>
+</ul>
+<h3 id="macos">macOS</h3>
+<ul>
+<li>macOS must be version 10.15 or newer (Catalina, Big Sur, Monterey, Ventura, Sonoma)</li>
+<li>At least 4GB RAM</li>
+<li>Apple chip (M1/M2) or Intel processor</li>
+</ul>
+<hr />
+<h2 id="installation-guides">Installation Guides</h2>
+<h3 id="windows-installation">Windows Installation</h3>
+<h4 id="option-1-docker-desktop-recommended">Option 1: Docker Desktop (Recommended)</h4>
+<ol>
+<li><strong>Download Docker Desktop</strong></li>
+<li>Visit <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop for Windows</a></li>
+<li>
+<p>Click "Download for Windows"</p>
+</li>
+<li>
+<p><strong>Install Docker Desktop</strong></p>
+</li>
+<li>Run the downloaded installer (<code>Docker Desktop Installer.exe</code>)</li>
+<li>Follow the installation wizard</li>
+<li>Enable "Use WSL 2 instead of Hyper-V" option when prompted</li>
+<li>
+<p>Complete the installation and restart your computer</p>
+</li>
+<li>
+<p><strong>Enable WSL 2</strong> (if not already enabled)
+   ```powershell
+   # Run as Administrator in PowerShell
+   dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+   dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart</p>
+</li>
+</ol>
+<p># Restart your computer</p>
+<p># Set WSL 2 as default version
+   wsl --set-default-version 2
+   ```</p>
+<ol>
+<li><strong>Start Docker Desktop</strong></li>
+<li>Launch Docker Desktop from Start menu</li>
+<li>Accept the license agreement</li>
+<li>Complete the initial setup</li>
+</ol>
+<h4 id="option-2-docker-engine-on-wsl-2">Option 2: Docker Engine on WSL 2</h4>
+<ol>
+<li>
+<p><strong>Install WSL 2 with Ubuntu</strong>
+   <code>powershell
+   wsl --install -d Ubuntu</code></p>
+</li>
+<li>
+<p><strong>Follow the Linux installation steps</strong> within your WSL 2 Ubuntu environment</p>
+</li>
+</ol>
+<h3 id="linux-installation">Linux Installation</h3>
+<h4 id="ubuntudebian">Ubuntu/Debian</h4>
+<ol>
+<li>
+<p><strong>Update package index and install prerequisites</strong>
+   <code>bash
+   sudo apt-get update
+   sudo apt-get install \
+       ca-certificates \
+       curl \
+       gnupg \
+       lsb-release</code></p>
+</li>
+<li>
+<p><strong>Add Docker's official GPG key</strong>
+   <code>bash
+   sudo mkdir -p /etc/apt/keyrings
+   curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg</code></p>
+</li>
+<li>
+<p><strong>Set up the repository</strong>
+   <code>bash
+   echo \
+   "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+   $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null</code></p>
+</li>
+<li>
+<p><strong>Install Docker Engine</strong>
+   <code>bash
+   sudo apt-get update
+   sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin</code></p>
+</li>
+<li>
+<p><strong>Start and enable Docker service</strong>
+   <code>bash
+   sudo systemctl start docker
+   sudo systemctl enable docker</code></p>
+</li>
+</ol>
+<h4 id="centosrhelfedora">CentOS/RHEL/Fedora</h4>
+<ol>
+<li>
+<p><strong>Install required packages</strong>
+   <code>bash
+   sudo yum install -y yum-utils</code></p>
+</li>
+<li>
+<p><strong>Add Docker repository</strong>
+   <code>bash
+   sudo yum-config-manager \
+       --add-repo \
+       https://download.docker.com/linux/centos/docker-ce.repo</code></p>
+</li>
+<li>
+<p><strong>Install Docker Engine</strong>
+   <code>bash
+   sudo yum install docker-ce docker-ce-cli containerd.io docker-compose-plugin</code></p>
+</li>
+<li>
+<p><strong>Start and enable Docker</strong>
+   <code>bash
+   sudo systemctl start docker
+   sudo systemctl enable docker</code></p>
+</li>
+</ol>
+<h3 id="macos-installation">macOS Installation</h3>
+<h4 id="option-1-docker-desktop-recommended_1">Option 1: Docker Desktop (Recommended)</h4>
+<ol>
+<li><strong>Download Docker Desktop</strong></li>
+<li>Visit <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop for Mac</a></li>
+<li>
+<p>Choose the appropriate version:</p>
+<ul>
+<li>Apple Silicon (M1/M2): "Mac with Apple chip"</li>
+<li>Intel: "Mac with Intel chip"</li>
+</ul>
+</li>
+<li>
+<p><strong>Install Docker Desktop</strong></p>
+</li>
+<li>Open the downloaded <code>.dmg</code> file</li>
+<li>Drag Docker.app to Applications folder</li>
+<li>
+<p>Launch Docker Desktop from Applications</p>
+</li>
+<li>
+<p><strong>Complete Setup</strong></p>
+</li>
+<li>Accept the license agreement</li>
+<li>Provide administrator password when prompted</li>
+<li>Wait for Docker to start</li>
+</ol>
+<h4 id="option-2-homebrew-installation">Option 2: Homebrew Installation</h4>
+<ol>
+<li><strong>Install using Homebrew</strong>
+   ```bash
+   # Install Homebrew if not already installed
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</li>
+</ol>
+<p># Install Docker Desktop
+   brew install --cask docker
+   ```</p>
+<ol>
+<li><strong>Launch Docker Desktop</strong>
+   <code>bash
+   open /Applications/Docker.app</code></li>
+</ol>
+<hr />
+<h2 id="post-installation-setup">Post-Installation Setup</h2>
+<h3 id="linux-manage-docker-as-a-non-root-user">Linux: Manage Docker as a non-root user</h3>
+<ol>
+<li>
+<p><strong>Create docker group and add user</strong>
+   <code>bash
+   sudo groupadd docker
+   sudo usermod -aG docker $USER</code></p>
+</li>
+<li>
+<p><strong>Log out and log back in</strong>, or run:
+   <code>bash
+   newgrp docker</code></p>
+</li>
+</ol>
+<h3 id="configure-docker-to-start-on-boot">Configure Docker to start on boot</h3>
+<h4 id="linux-systemd">Linux (systemd)</h4>
+<pre class="codehilite"><code class="language-bash">sudo systemctl enable docker.service
+sudo systemctl enable containerd.service
+</code></pre>
+
+<h4 id="windowsmacos">Windows/macOS</h4>
+<p>Docker Desktop can be configured to start automatically through its settings.</p>
+<hr />
+<h2 id="basic-docker-commands">Basic Docker Commands</h2>
+<h3 id="essential-commands">Essential Commands</h3>
+<pre class="codehilite"><code class="language-bash"># Check Docker version
+docker --version
+docker version
+
+# Display system-wide information
+docker info
+
+# List running containers
+docker ps
+
+# List all containers (including stopped)
+docker ps -a
+
+# Pull the latest images for containers
+docker images
+
+# Download an image from Docker Hub
+docker pull ubuntu:latest
+
+# Run a container
+docker run hello-world
+
+# Run a container interactively
+docker run -it ubuntu:latest /bin/bash
+
+# Run a container in detached mode
+docker run -d nginx:latest
+
+# Stop a running container
+docker stop &lt;container_id&gt;
+
+# Remove a container
+docker rm &lt;container_id&gt;
+
+# Remove an image
+docker rmi &lt;image_id&gt;
+
+# Build an image from Dockerfile
+docker build -t myapp:latest .
+
+# View container logs
+docker logs &lt;container_id&gt;
+</code></pre>
+
+<h3 id="docker-compose-commands">Docker Compose Commands</h3>
+<pre class="codehilite"><code class="language-bash"># Start services defined in docker-compose.yml
+docker compose up
+
+# Start services in detached mode
+docker compose up -d
+
+# Stop services
+docker compose down
+
+# View logs
+docker compose logs
+
+# Build images
+docker compose build
+</code></pre>
+
+<hr />
+<h2 id="verification-and-testing">Verification and Testing</h2>
+<h3 id="1-verify-docker-installation">1. Verify Docker Installation</h3>
+<pre class="codehilite"><code class="language-bash">docker --version
+</code></pre>
+
+<p>Expected output: <code>Docker version 24.x.x, build xxxxxxx</code></p>
+<h3 id="2-run-hello-world-container">2. Run Hello World Container</h3>
+<pre class="codehilite"><code class="language-bash">docker run hello-world
+</code></pre>
+
+<p>This should download and run a test container that displays a welcome message.</p>
+<h3 id="3-run-interactive-ubuntu-container">3. Run Interactive Ubuntu Container</h3>
+<pre class="codehilite"><code class="language-bash">docker run -it ubuntu:latest /bin/bash
+</code></pre>
+
+<p>This downloads Ubuntu image and gives you a bash shell inside the container.</p>
+<h3 id="4-test-with-nginx-web-server">4. Test with Nginx Web Server</h3>
+<pre class="codehilite"><code class="language-bash"># Run Nginx container
+docker run -d -p 8080:80 --name my-nginx nginx:latest
+
+# Test in browser or with curl
+curl http://localhost:8080
+</code></pre>
+
+<p>Visit <code>http://localhost:8080</code> in your browser to see the Nginx welcome page.</p>
+<h3 id="5-clean-up-test-containers">5. Clean up test containers</h3>
+<pre class="codehilite"><code class="language-bash"># Stop and remove the nginx container
+docker stop my-nginx
+docker rm my-nginx
+
+# Remove downloaded images (optional)
+docker rmi nginx:latest ubuntu:latest hello-world:latest
+</code></pre>
+
+<hr />
+<h2 id="common-issues-and-troubleshooting">Common Issues and Troubleshooting</h2>
+<h3 id="windows-issues">Windows Issues</h3>
+<p><strong>Issue</strong>: Docker Desktop won't start
+- <strong>Solution</strong>: Ensure WSL 2 is properly installed and updated
+- <strong>Command</strong>: <code>wsl --update</code></p>
+<p><strong>Issue</strong>: "Hardware assisted virtualization and data execution protection must be enabled"
+- <strong>Solution</strong>: Enable virtualization in BIOS/UEFI settings</p>
+<p><strong>Issue</strong>: Port binding issues
+- <strong>Solution</strong>: Check if Windows features like IIS or other services are using the same ports</p>
+<h3 id="linux-issues">Linux Issues</h3>
+<p><strong>Issue</strong>: Permission denied when running Docker commands
+- <strong>Solution</strong>: Add user to docker group
+  <code>bash
+  sudo usermod -aG docker $USER
+  newgrp docker</code></p>
+<p><strong>Issue</strong>: Docker daemon not running
+- <strong>Solution</strong>: Start Docker service
+  <code>bash
+  sudo systemctl start docker
+  sudo systemctl enable docker</code></p>
+<p><strong>Issue</strong>: Cannot connect to Docker daemon
+- <strong>Solution</strong>: Check if Docker daemon is running
+  <code>bash
+  sudo systemctl status docker</code></p>
+<h3 id="macos-issues">macOS Issues</h3>
+<p><strong>Issue</strong>: Docker Desktop requires privileged access
+- <strong>Solution</strong>: Provide administrator password when prompted during installation</p>
+<p><strong>Issue</strong>: Performance issues
+- <strong>Solution</strong>: Allocate more resources to Docker Desktop in Preferences &gt; Resources</p>
+<p><strong>Issue</strong>: Port conflicts
+- <strong>Solution</strong>: Check for other services running on the same ports
+  <code>bash
+  lsof -i :8080</code></p>
+<h3 id="general-issues">General Issues</h3>
+<p><strong>Issue</strong>: Image pull failures
+- <strong>Solution</strong>: Check internet connection and Docker Hub status
+- <strong>Alternative</strong>: Use different registry or mirror</p>
+<p><strong>Issue</strong>: Container won't start
+- <strong>Solution</strong>: Check container logs
+  <code>bash
+  docker logs &lt;container_name&gt;</code></p>
+<p><strong>Issue</strong>: Disk space issues
+- <strong>Solution</strong>: Clean up unused containers and images
+  <code>bash
+  docker system prune -a</code></p>
+<hr />
+<h2 id="next-steps">Next Steps</h2>
+<h3 id="1-learn-docker-concepts">1. Learn Docker Concepts</h3>
+<ul>
+<li>Images and Containers</li>
+<li>Dockerfile creation</li>
+<li>Docker Compose for multi-container applications</li>
+<li>Docker volumes for data persistence</li>
+<li>Docker networks for container communication</li>
+</ul>
+<h3 id="2-practice-with-examples">2. Practice with Examples</h3>
+<ul>
+<li>Create your first Dockerfile</li>
+<li>Set up a multi-container application with Docker Compose</li>
+<li>Use Docker volumes to persist data</li>
+<li>Configure container networking</li>
+</ul>
+<h3 id="3-development-workflow">3. Development Workflow</h3>
+<ul>
+<li>Integrate Docker into your development environment</li>
+<li>Use Docker for consistent development environments</li>
+<li>Learn about container orchestration (Kubernetes)</li>
+<li>Explore Docker security best practices</li>
+</ul>
+<h3 id="4-resources-for-further-learning">4. Resources for Further Learning</h3>
+<ul>
+<li><a href="https://docs.docker.com/">Docker Official Documentation</a></li>
+<li><a href="https://hub.docker.com/">Docker Hub</a> for finding images</li>
+<li><a href="https://docs.docker.com/compose/">Docker Compose Documentation</a></li>
+<li><a href="https://docs.docker.com/develop/dev-best-practices/">Dockerfile Best Practices</a></li>
+</ul>
+<hr />
+<h2 id="summary">Summary</h2>
+<p>You now have Docker installed and running on your system! Docker provides a powerful platform for containerizing applications and ensuring consistent environments across development, testing, and production.</p>
+<p>Remember to:
+- Keep Docker Desktop updated
+- Follow security best practices
+- Clean up unused containers and images regularly
+- Explore the rich ecosystem of Docker images available on Docker Hub</p>
+<p>Happy containerizing! 🐳</p>
+        <div class="footer">
+            <p>Generated from Markdown • Docker Installation Guide • RMIT Secure Software Systems</p>
+        </div>
+    </div>
+</body>
+</html>

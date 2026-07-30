@@ -1,0 +1,56 @@
+services:
+  service-a:
+    build:
+      context: .
+      dockerfile: ./service-a/Dockerfile
+    container_name: python-service-a
+    ports:
+      - "8080:8080"
+    environment:
+      - SERVICE_B_URL=http://service-b:8081
+      - SERVICE_PORT=8080
+      - PYTHONPATH=/app
+    volumes:
+      - ./shared:/app/shared:ro
+    depends_on:
+      - service-b
+    restart: unless-stopped
+    networks:
+      - microservices-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/api/v1/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  service-b:
+    build:
+      context: .
+      dockerfile: ./service-b/Dockerfile
+    container_name: python-service-b
+    ports:
+      - "8081:8081"
+    environment:
+      - SERVICE_PORT=8081
+      - PYTHONPATH=/app
+    volumes:
+      - ./shared:/app/shared:ro
+    restart: unless-stopped
+    networks:
+      - microservices-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8081/api/v1/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  microservices-network:
+    driver: bridge
+    name: python-microservices-net
+
+volumes:
+  shared-data:
+    driver: local
